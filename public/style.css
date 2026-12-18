@@ -1,4 +1,5 @@
 *{box-sizing:border-box}
+[hidden]{display:none!important}
 :root{--bg:#0b0714;--card:#17102a;--card2:#1f1540;--text:#f4f0ff;--muted:#b8a9d9;--purple:#a855f7;--violet:#7c3aed;--blue:#2563eb;--pink:#ec4899;--line:#33245e}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding-bottom:76px}
