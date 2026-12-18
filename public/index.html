@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>[LAG] STORE — Roblox e Free Fire</title>
+<meta name="description" content="[LAG] STORE: compre e venda contas e itens de Roblox e Free Fire. Anuncios salvos no servidor.">
+<meta name="theme-color" content="#7c3aed">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/icons/icon.svg">
+<link rel="apple-touch-icon" href="/icons/icon.svg">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="/">[LAG] <span>STORE</span></a>
+  <nav class="top-actions">
+    <button id="btn-support" class="ghost" type="button">Suporte</button>
+    <button id="btn-saved" class="ghost" type="button" title="Salvos">&#9829; <span id="saved-count"></span></button>
+    <button id="btn-cart" class="ghost" type="button" title="Carrinho">&#128722; <span id="cart-count"></span></button>
+    <button id="btn-account" class="ghost" type="button">Entrar</button>
+    <button id="btn-announce" class="primary" type="button">&#128227; Anunciar</button>
+  </nav>
+</header>
+
+<main>
+  <section class="cover" aria-label="Capa da loja">
+    <div class="cover-ball" aria-hidden="true"></div>
+    <div class="cover-text">
+      <p class="cover-tag">ROBLOX &bull; FREE FIRE</p>
+      <h1>Compre e venda contas e itens <em>GG</em></h1>
+      <p>Anuncio salvo no servidor: saiu e voltou depois, ele continua aqui.</p>
+      <button class="primary big" id="btn-announce-cover" type="button">Criar meu anuncio</button>
+    </div>
+  </section>
+
+  <section class="toolbar">
+    <input id="search" type="search" placeholder="Anuncio, vendedor ou categoria" autocomplete="off">
+    <div class="filters" id="game-filters" role="group" aria-label="Filtrar por jogo">
+      <button type="button" data-game="" class="chip active">&#127918; Todos</button>
+      <button type="button" data-game="Roblox" class="chip">&#127918; Roblox</button>
+      <button type="button" data-game="Free Fire" class="chip">&#127918; Free Fire</button>
+    </div>
+    <div class="selects">
+      <select id="category" aria-label="Categoria">
+        <option value="">Categorias</option>
+        <option>Contas</option><option>Itens/Skins</option><option>Moedas</option>
+        <option>Gamepasses</option><option>Servicos</option>
+      </select>
+      <select id="sort" aria-label="Ordenar">
+        <option value="recent">Mais recentes</option>
+        <option value="price_asc">Menor preco</option>
+        <option value="price_desc">Maior preco</option>
+      </select>
+    </div>
+  </section>
+
+  <section>
+    <h2>Anuncios em destaque <small id="total-label"></small></h2>
+    <div id="grid" class="grid"></div>
+    <div id="empty" class="empty" hidden>
+      <p class="empty-icon">&#127978;</p>
+      <p><strong>Seja o primeiro a anunciar</strong></p>
+      <p>Nenhum anuncio aqui ainda. Cria o seu e ele fica salvo na loja.</p>
+    </div>
+  </section>
+
+  <section id="support" class="support">
+    <h2>Suporte</h2>
+    <p>Pergunta pra assistente da loja:</p>
+    <div id="support-log" class="support-log" aria-live="polite"></div>
+    <form id="support-form" class="support-form">
+      <input id="support-input" placeholder="Ex.: como pago no Pix?" autocomplete="off">
+      <button class="primary" type="submit">Perguntar</button>
+    </form>
+    <div class="faq">
+      <button type="button" data-q="como anunciar">Como anunciar?</button>
+      <button type="button" data-q="pix">Como funciona o Pix?</button>
+      <button type="button" data-q="salvos">O que sao os salvos?</button>
+      <button type="button" data-q="pedido rapido">Pedido rapido e prioritario</button>
+      <button type="button" data-q="golpe">Como nao cair em golpe?</button>
+    </div>
+  </section>
+
+  <!-- Unica parte de instalar aplicativo: fica na parte de baixo da pagina -->
+  <section class="install" id="install">
+    <img src="/icons/icon.svg" alt="Icone da [LAG] STORE" width="64" height="64">
+    <div>
+      <h2>[LAG] STORE no seu celular</h2>
+      <p id="install-text">Instala como aplicativo e abre pelo icone na tela inicial, sem passar pela Play Store.</p>
+    </div>
+    <button id="btn-install" class="primary big" type="button">Instalar aplicativo</button>
+    <ol id="install-steps" hidden>
+      <li>Android (Chrome): toque nos <strong>&#8942;</strong> do navegador &rarr; <strong>Instalar aplicativo</strong> ou <strong>Adicionar a tela inicial</strong>.</li>
+      <li>iPhone (Safari): toque em <strong>Compartilhar</strong> &rarr; <strong>Adicionar a Tela de Inicio</strong>.</li>
+      <li>Computador (Chrome/Edge): clique no icone de instalar na barra de endereco.</li>
+    </ol>
+  </section>
+</main>
+
+<footer>
+  <p>[LAG] STORE &mdash; a loja nao processa pagamentos. O Pix vai direto para o vendedor.
+  Confira quem vai receber antes de pagar e nunca compartilhe sua senha.</p>
+</footer>
+
+<nav class="tabbar" aria-label="Navegacao do aplicativo">
+  <button type="button" data-tab="home">Inicio</button>
+  <button type="button" data-tab="saved">Salvos</button>
+  <button type="button" data-tab="announce" class="tab-main">Anunciar</button>
+  <button type="button" data-tab="cart">Carrinho</button>
+  <button type="button" data-tab="account">Conta</button>
+</nav>
+
+<div id="modal-backdrop" class="backdrop" hidden>
+  <div class="modal" role="dialog" aria-modal="true">
+    <button id="modal-close" class="modal-close" type="button" aria-label="Fechar">&times;</button>
+    <div id="modal-body"></div>
+  </div>
+</div>
+
+<div id="toast" class="toast" hidden></div>
+<script src="/app.js" defer></script>
+</body>
+</html>

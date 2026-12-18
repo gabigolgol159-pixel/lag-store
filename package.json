@@ -1,0 +1,1 @@
+{"dependencies":{"express":"^4.19.2","pg":"^8.12.0"},"description":"[LAG] STORE - loja com anuncios salvos em banco de dados","engines":{"node":">=22.5.0"},"main":"server.js","name":"lag-store-real","private":true,"scripts":{"dev":"node server.js","start":"node server.js"},"type":"commonjs","version":"1.0.0"}
