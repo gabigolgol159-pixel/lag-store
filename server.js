@@ -45,7 +45,10 @@ async function initDb() {
     db = {
       kind: 'postgres',
       async run(sql, params = []) {
-        const r = await pool.query(conv(sql) + (/^\s*insert/i.test(sql) ? ' RETURNING id' : ''), params);
+        // RETURNING id so nas tabelas que tem coluna id (sessions, verifications
+        // e favorites nao tem; pedir id nelas quebra login/verificacao/salvos).
+        const comId = /^\s*insert\s+into\s+(users|listings|orders|order_items)\b/i.test(sql);
+        const r = await pool.query(conv(sql) + (comId ? ' RETURNING id' : ''), params);
         return { lastId: r.rows[0] ? r.rows[0].id : null };
       },
       async get(sql, params = []) { const r = await pool.query(conv(sql), params); return r.rows[0] || null; },
