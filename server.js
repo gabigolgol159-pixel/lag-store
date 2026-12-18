@@ -205,7 +205,13 @@ app.use((req, res, next) => {
   res.setHeader('Referrer-Policy', 'same-origin');
   next();
 });
-app.use(express.static(path.join(__dirname, 'public'), { maxAge: IS_PROD ? '1h' : 0 }));
+app.use(express.static(path.join(__dirname, 'public'), {
+  maxAge: 0,
+  setHeaders(res, filePath) {
+    // HTML/CSS/JS sempre conferem versao nova: correcao nao fica presa no celular.
+    if (/\.(html|css|js|webmanifest)$/.test(filePath)) res.setHeader('Cache-Control', 'no-cache');
+  },
+}));
 
 app.get('/api/health', (req, res) => res.json({ ok: true, db: db.kind.startsWith('sqlite') ? 'sqlite' : 'postgres' }));
 app.get('/api/config', (req, res) => res.json({

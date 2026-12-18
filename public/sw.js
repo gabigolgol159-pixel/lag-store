@@ -1,8 +1,8 @@
 'use strict';
 /* Guarda so a "casca" da loja para abrir rapido como aplicativo.
    Anuncios, contas e pedidos NUNCA sao guardados aqui: vem sempre do servidor. */
-const CACHE = 'lag-store-shell-v1';
-const SHELL = ['/', '/index.html', '/style.css', '/app.js', '/manifest.webmanifest',
+const CACHE = 'lag-store-shell-v3';
+const SHELL = ['/', '/index.html', '/style.css?v=3', '/app.js?v=3', '/manifest.webmanifest',
   '/icons/icon.svg', '/icons/icon.svg'];
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting()));
